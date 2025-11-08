@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Death Behind The Mask</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+     --venetian-gold: #b9972c; /* oro viejo más oscuro */
+    --deep-burgundy: #4d1f25; /* vinotinto profundo */
+    --royal-purple: #3a213a; /* púrpura más nocturno */
+    --midnight-black: #050505; /* negro más denso */
+    --marble-white: #e8e4dd; /* blanco envejecido cálido */
+    --emerald-green: #234430; /* verde oscuro museo */
+    --sapphire-blue: #152b44; /* azul zafiro profundo */
+    --crimson-red: #600000; /* rojo vino oscuro */
+    --bronze-gold: #926536; /* bronce envejecido */
+    --antique-ivory: #eaddc5; /* marfil cálido suave */
+    --shadow-gold: rgba(185, 151, 44, 0.30); /* sombra oro más sobria */
+    --shadow-purple: rgba(58, 33, 58, 0.25); /* sombra púrpura difusa */
+    --glow-white: rgba(234, 221, 197, 0.7);
+
+    --venetian-pattern: url("");
+    }
+
+body {
+    font-family: 'Playfair Display', serif;
+    background:
+      radial-gradient(ellipse at 20% 80%, var(--royal-purple) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, var(--deep-burgundy) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 50%, var(--emerald-green) 0%, transparent 70%),
+      linear-gradient(135deg, var(--midnight-black) 0%, var(--deep-burgundy) 15%, var(--royal-purple) 30%, var(--sapphire-blue) 45%, var(--emerald-green) 60%, var(--deep-burgundy) 75%, var(--midnight-black) 100%);
+    color: var(--marble-white);
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+.bg-texture {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: var(--venetian-pattern);
+    background-repeat: repeat;
+    background-position: center;
+    background-size: 320px 320px;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: overlay;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(212, 175, 55, 0.03) 30deg, transparent 60deg),
+      repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255, 248, 220, 0.02) 2px, rgba(255, 248, 220, 0.02) 4px),
+      radial-gradient(circle at 25% 75%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 25%, rgba(74, 44, 74, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 2;
+    animation: subtleShimmer 20s ease-in-out infinite;
+}
+
+        @keyframes subtleShimmer {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .floating-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: floatMystery 12s infinite ease-in-out;
+        }
+
+        .particle.gold {
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, var(--venetian-gold) 0%, transparent 70%);
+            box-shadow: 0 0 8px var(--venetian-gold), 0 0 16px var(--shadow-gold);
+        }
+
+        .particle.purple {
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, var(--royal-purple) 0%, transparent 70%);
+            box-shadow: 0 0 6px var(--royal-purple);
+            animation-duration: 15s;
+        }
+
+        .particle.emerald {
+            width: 2px;
+            height: 2px;
+            background: radial-gradient(circle, var(--emerald-green) 0%, transparent 70%);
+            box-shadow: 0 0 4px var(--emerald-green);
+            animation-duration: 18s;
+        }
+
+        @keyframes floatMystery {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(0.8); 
+                opacity: 0.4; 
+            }
+            25% { 
+                transform: translateY(-30px) rotate(90deg) scale(1.2); 
+                opacity: 0.8; 
+            }
+            50% { 
+                transform: translateY(-60px) rotate(180deg) scale(1); 
+                opacity: 1; 
+            }
+            75% { 
+                transform: translateY(-40px) rotate(270deg) scale(1.1); 
+                opacity: 0.6; 
+            }
+        }
+
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: linear-gradient(145deg, var(--venetian-gold), var(--bronze-gold));
+            border: 2px solid var(--marble-white);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 
+                0 8px 32px rgba(212, 175, 55, 0.3),
+                inset 0 2px 8px rgba(255, 255, 255, 0.2),
+                inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .audio-control::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, var(--glow-white), transparent);
+            animation: audioGlow 3s linear infinite;
+            opacity: 0;
+        }
+
+        .audio-control.playing::before {
+            opacity: 0.3;
+        }
+
+        .audio-control:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 
+                0 12px 48px rgba(212, 175, 55, 0.4),
+                inset 0 2px 8px rgba(255, 255, 255, 0.3);
+        }
+
+        .audio-control.playing {
+            animation: audioPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes audioGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes audioPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .audio-icon {
+            font-size: 1.4rem;
+            color: var(--midnight-black);
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .institution-logo {
+    position: fixed;
+    top: 40px;
+    left: 40px;
+    width: 100px;
+    height: auto;
+    z-index: 100;
+    opacity: 0.9;
+    transition: all 0.4s ease;
+    border-radius: 0;
+}
+
+.institution-logo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+        .venetian-header {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 8rem 2rem 6rem 2rem;
+            background: 
+                radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.15) 0%, transparent 70%),
+                linear-gradient(180deg, rgba(10, 10, 10, 0.9) 0%, rgba(74, 44, 74, 0.6) 30%, rgba(114, 47, 55, 0.4) 60%, rgba(0, 0, 0, 0.2) 100%);
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .venetian-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 0, 0, 0.1) 0%, transparent 50%),
+                conic-gradient(from 45deg at 50% 50%, transparent 0deg, rgba(255, 248, 220, 0.03) 90deg, transparent 180deg, rgba(212, 175, 55, 0.03) 270deg, transparent 360deg);
+            animation: headerShimmer 25s linear infinite;
+        }
+
+        @keyframes headerShimmer {
+            0% { transform: rotate(0deg); opacity: 0.3; }
+            50% { opacity: 0.6; }
+            100% { transform: rotate(360deg); opacity: 0.3; }
+        }
+
+        .venetian-title {
+    font-family: 'Cinzel Decorative', cursive;
+            font-size: clamp(2.5rem, 10vw, 5rem);
+            font-weight: 700;
+            color: transparent;
+            background: linear-gradient(45deg, var(--venetian-gold) 0%, var(--bronze-gold) 25%, var(--antique-ivory) 50%, var(--venetian-gold) 75%, var(--bronze-gold) 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            animation: titleGradient 4s ease-in-out infinite, titleReveal 2s ease-out 0.5s both;
+            position: relative;
+            z-index: 5;
+            letter-spacing: 2px;
+            text-shadow: 
+                0 0 20px rgba(211, 41, 41, 0.5),
+                0 0 40px rgba(209, 18, 18, 0.3),
+                2px 2px 4px rgba(0, 0, 0, 0.8);
+            margin-bottom: 2rem;
+        }
+
+        @keyframes titleGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        @keyframes titleReveal {
+            from { opacity: 0; transform: translateY(50px) scale(0.8); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .venetian-subtitle {
+            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            font-style: italic;
+            color: var(--marble-white);
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 2s ease-out 1.2s forwards;
+            position: relative;
+            z-index: 5;
+            max-width: 800px;
+            line-height: 1.6;
+            font-weight: 400;
+            text-align: center;
+            text-shadow: 
+                0 2px 8px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(255, 248, 220, 0.2);
+        }
+
+        .venetian-ornament {
+            font-size: 2.5rem;
+            color: var(--venetian-gold);
+            margin: 2rem 0;
+            opacity: 0;
+            animation: ornamentGlow 2s ease-out 1.8s forwards, ornamentFloat 4s ease-in-out 2s infinite;
+            position: relative;
+            z-index: 5;
+            text-shadow: 
+                0 0 15px var(--venetian-gold),
+                0 0 30px rgba(212, 175, 55, 0.5);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes ornamentGlow {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes ornamentFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+
+        .navigation-palace {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .nav-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .nav-crystal {
+    background: linear-gradient(145deg,
+    rgba(60, 0, 0, 0.95) 0%,
+    rgba(90, 20, 20, 0.9) 35%,
+    rgba(120, 40, 40, 0.9) 65%,
+    rgba(45, 0, 0, 0.95) 100%
+);
+color: #F2D5A3;
+
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            padding: 1.2rem 2.5rem;
+font-family: 'Cormorant Garamond', 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+            min-width: 220px;
+            text-transform: uppercase;
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 2px 8px rgba(255, 255, 255, 0.2),
+                inset 0 -2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-crystal::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                conic-gradient(from 0deg, 
+                    transparent 0deg, 
+                    rgba(255, 248, 220, 0.4) 60deg, 
+                    transparent 120deg, 
+                    rgba(212, 175, 55, 0.4) 180deg, 
+                    transparent 240deg, 
+                    rgba(255, 248, 220, 0.4) 300deg, 
+                    transparent 360deg);
+            transition: all 0.6s ease;
+            opacity: 0;
+            transform: rotate(0deg);
+        }
+
+        .nav-crystal:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 
+                0 16px 48px rgba(212, 175, 55, 0.4),
+                inset 0 2px 16px rgba(255, 255, 255, 0.3),
+                0 0 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .nav-crystal:hover::before {
+            opacity: 1;
+            transform: rotate(180deg);
+            animation: crystalShine 2s linear infinite;
+        }
+
+        @keyframes crystalShine {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .nav-crystal:active {
+            transform: translateY(-4px) scale(0.98);
+        }
+
+        .content-chamber {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .characters-ballroom {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .suspect-portrait {
+    background: 
+        linear-gradient(145deg, 
+            rgba(90, 20, 30, 0.95) 0%,
+            rgba(120, 40, 60, 0.9) 25%,
+            rgba(170, 140, 70, 0.7) 50%,
+            rgba(110, 60, 80, 0.85) 75%,
+            rgba(60, 20, 40, 0.95) 100%
+        );
+            border: 4px solid var(--venetian-gold);
+            border-radius: 25px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: portraitReveal 0.8s ease-out forwards;
+            color: var(--midnight-black);
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.4),
+                inset 0 2px 10px rgba(255, 255, 255, 0.4),
+                inset 0 -2px 10px rgba(0, 0, 0, 0.1),
+                0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .suspect-portrait:nth-child(1) { animation-delay: 0.1s; }
+        .suspect-portrait:nth-child(2) { animation-delay: 0.2s; }
+        .suspect-portrait:nth-child(3) { animation-delay: 0.3s; }
+        .suspect-portrait:nth-child(4) { animation-delay: 0.4s; }
+        .suspect-portrait:nth-child(5) { animation-delay: 0.5s; }
+        .suspect-portrait:nth-child(6) { animation-delay: 0.6s; }
+        .suspect-portrait:nth-child(7) { animation-delay: 0.7s; }
+        .suspect-portrait:nth-child(8) { animation-delay: 0.8s; }
+        .suspect-portrait:nth-child(9) { animation-delay: 0.9s; }
+        .suspect-portrait:nth-child(10) { animation-delay: 1s; }
+        .suspect-portrait:nth-child(11) { animation-delay: 1.1s; }
+
+        @keyframes portraitReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .suspect-portrait::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: 
+                radial-gradient(circle, 
+                    rgba(212, 175, 55, 0.1) 0%, 
+                    rgba(255, 248, 220, 0.05) 40%, 
+                    transparent 70%);
+            opacity: 0;
+            transition: all 0.8s ease;
+            pointer-events: none;
+        }
+
+        .suspect-portrait:hover {
+            transform: translateY(-12px) scale(1.03);
+            border-color: var(--bronze-gold);
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.5),
+                inset 0 2px 15px rgba(255, 255, 255, 0.5),
+                0 0 50px rgba(212, 175, 55, 0.4);
+        }
+
+        .suspect-portrait:hover::before {
+            opacity: 1;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+        }
+
+        .character-medallion {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            border: 4px solid var(--venetian-gold);
+            box-shadow: 
+                0 8px 25px rgba(0, 0, 0, 0.3),
+                inset 0 2px 8px rgba(255, 255, 255, 0.3),
+                0 0 20px rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+
+        .character-medallion::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+            animation: medallionGlow 4s linear infinite;
+            opacity: 0;
+        }
+
+        .suspect-portrait:hover .character-medallion::before {
+            opacity: 1;
+        }
+
+        @keyframes medallionGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .character-medallion img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .suspect-portrait:hover .character-medallion {
+            transform: scale(1.1) rotate(5deg);
+            border-color: var(--bronze-gold);
+        }
+
+        .suspect-portrait:hover .character-medallion img {
+            transform: scale(1.1);
+        }
+
+        .character-nameplate {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--deep-burgundy);
+            margin-bottom: 0.8rem;
+            text-shadow: 
+                0 2px 4px rgba(255, 255, 255, 0.3),
+                0 0 10px rgba(212, 175, 55, 0.2);
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .character-nameplate::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--venetian-gold), transparent);
+            transition: width 0.5s ease;
+        }
+
+        .suspect-portrait:hover .character-nameplate::after {
+            width: 80%;
+        }
+
+        .character-position {
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--royal-purple);
+            margin-bottom: 1rem;
+            opacity: 0.9;
+            font-weight: 500;
+        }
+
+        .character-age {
+            font-size: 1rem;
+            color: var(--emerald-green);
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+        }
+
+        .character-story {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--midnight-black);
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .motive-scroll {
+            background: 
+                linear-gradient(145deg, 
+                    rgba(139, 0, 0, 0.9) 0%, 
+                    rgba(114, 47, 55, 0.8) 50%, 
+                    rgba(139, 0, 0, 0.9) 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--crimson-red);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .motive-scroll::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 1s ease;
+        }
+
+        .suspect-portrait:hover .motive-scroll::before {
+            left: 100%;
+        }
+
+        .motive-header {
+            font-size: 0.9rem;
+            color: var(--venetian-gold);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .motive-content {
+            font-size: 1rem;
+            color: var(--marble-white);
+            line-height: 1.5;
+        }
+
+        .secrets-chamber {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--venetian-gold);
+        }
+
+        .secrets-trigger {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            color: var(--venetian-gold);
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-align: center;
+            padding: 0.8rem;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--venetian-gold);
+        }
+
+        .secrets-trigger:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .secrets-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+            opacity: 0;
+        }
+
+        .secrets-content.revealed {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .secret-whisper {
+            background: rgba(10, 10, 10, 0.6);
+            padding: 1.2rem;
+            margin: 0.8rem 0;
+            border-left: 4px solid var(--venetian-gold);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            transform: translateX(-20px);
+            opacity: 0;
+            animation: whisperReveal 0.6s ease forwards;
+            color: var(--marble-white);
+        }
+
+        .secret-whisper:nth-child(1) { animation-delay: 0.1s; }
+        .secret-whisper:nth-child(2) { animation-delay: 0.2s; }
+        .secret-whisper:nth-child(3) { animation-delay: 0.3s; }
+        .secret-whisper:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes whisperReveal {
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .victim-memorial {
+            background: 
+                linear-gradient(145deg, 
+                    rgba(139, 0, 0, 0.6) 0%, 
+                    rgba(250, 248, 245, 0.95) 20%, 
+                    rgba(255, 248, 220, 0.9) 80%, 
+                    rgba(139, 0, 0, 0.6) 100%);
+            border: 4px solid var(--crimson-red);
+            box-shadow: 
+                0 0 30px rgba(139, 0, 0, 0.5),
+                inset 0 2px 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .victim-memorial .character-nameplate {
+            color: var(--crimson-red);
+            text-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+
+.interrogation-theater {
+    background: 
+        radial-gradient(circle at top center, rgba(255, 223, 150, 0.6) 0%, transparent 70%),
+        linear-gradient(145deg, 
+            rgba(255, 250, 240, 1) 0%, 
+            rgba(255, 240, 200, 0.8) 35%, 
+            rgba(255, 248, 230, 0.95) 70%, 
+            rgba(245, 222, 179, 0.7) 100%);
+    background-color: #fffdf8;
+    background-attachment: fixed;
+            border: 4px solid var(--venetian-gold);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.4),
+                inset 0 4px 15px rgba(255, 255, 255, 0.4),
+                inset 0 -4px 15px rgba(0, 0, 0, 0.1),
+                0 0 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .interrogation-theater::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                conic-gradient(from 0deg at 50% 50%, 
+                    rgba(212, 175, 55, 0.08) 0deg, 
+                    transparent 60deg, 
+                    rgba(255, 248, 220, 0.05) 120deg, 
+                    transparent 180deg, 
+                    rgba(212, 175, 55, 0.08) 240deg, 
+                    transparent 300deg, 
+                    rgba(255, 248, 220, 0.05) 360deg);
+            animation: theaterShimmer 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes theaterShimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .theater-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            color: var(--deep-burgundy);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            text-shadow: 
+                0 2px 8px rgba(255, 255, 255, 0.5),
+                0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .theater-description {
+            font-size: 1.2rem;
+            color: var(--midnight-black);
+            text-align: center;
+            margin-bottom: 3rem;
+            opacity: 0.8;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .suspects-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .interrogation-card {
+            background: 
+                linear-gradient(145deg, 
+                    rgba(10, 10, 10, 0.95) 0%, 
+                    rgba(74, 44, 74, 0.8) 25%, 
+                    rgba(45, 90, 61, 0.8) 50%, 
+                    rgba(114, 47, 55, 0.8) 75%, 
+                    rgba(10, 10, 10, 0.95) 100%);
+            border: 3px solid var(--venetian-gold);
+            border-radius: 20px;
+            padding: 2rem;
+            color: var(--marble-white);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.4),
+                inset 0 2px 8px rgba(255, 255, 255, 0.1);
+        }
+
+        .interrogation-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: 
+                radial-gradient(circle, 
+                    rgba(212, 175, 55, 0.2) 0%, 
+                    transparent 70%);
+            transition: all 0.8s ease;
+            opacity: 0;
+        }
+
+        .interrogation-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--marble-white);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 2px 12px rgba(255, 255, 255, 0.2),
+                0 0 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .interrogation-card:hover::before {
+            opacity: 1;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+        }
+
+        .interrogation-avatar {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            overflow: hidden;
+            border: 2px solid var(--venetian-gold);
+            transition: all 0.4s ease;
+        }
+
+        .interrogation-card:hover .interrogation-avatar {
+            transform: scale(1.1);
+            border-color: var(--marble-white);
+        }
+
+        .interrogation-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .interrogation-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--venetian-gold);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .questions-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.5s ease;
+            opacity: 0;
+            margin-top: 1rem;
+        }
+
+        .questions-panel.active {
+            max-height: 800px;
+            opacity: 1;
+        }
+
+        .question-item {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 1rem;
+            margin: 0.8rem 0;
+            border-radius: 10px;
+            border-left: 3px solid var(--venetian-gold);
+            transform: translateX(-20px);
+            opacity: 0;
+            animation: questionSlide 0.5s ease forwards;
+        }
+
+        .question-item:nth-child(1) { animation-delay: 0.1s; }
+        .question-item:nth-child(2) { animation-delay: 0.2s; }
+        .question-item:nth-child(3) { animation-delay: 0.3s; }
+        .question-item:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes questionSlide {
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .question-text {
+            color: var(--venetian-gold);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .answer-field {
+            width: 100%;
+            background: rgba(255, 248, 245, 0.9);
+            border: 2px solid var(--venetian-gold);
+            border-radius: 8px;
+            padding: 0.8rem;
+            color: var(--midnight-black);
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .answer-field:focus {
+            outline: none;
+            border-color: var(--bronze-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            background: rgba(255, 248, 245, 1);
+        }
+
+        /* Estilos para el botón "Vote Here" */
+        .voting-chamber {
+            background: 
+                linear-gradient(145deg, 
+                    rgba(139, 0, 0, 0.4) 0%, 
+                    rgba(10, 10, 10, 0.95) 20%, 
+                    rgba(74, 44, 74, 0.8) 40%, 
+                    rgba(114, 47, 55, 0.8) 60%, 
+                    rgba(10, 10, 10, 0.95) 80%, 
+                    rgba(139, 0, 0, 0.4) 100%);
+            border: 4px solid var(--crimson-red);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 3rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 60px rgba(139, 0, 0, 0.4),
+                inset 0 4px 15px rgba(255, 255, 255, 0.1),
+                0 0 50px rgba(139, 0, 0, 0.3);
+        }
+
+        .voting-chamber::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                conic-gradient(from 45deg at 50% 50%, 
+                    rgba(139, 0, 0, 0.1) 0deg, 
+                    transparent 60deg, 
+                    rgba(212, 175, 55, 0.05) 120deg, 
+                    transparent 180deg, 
+                    rgba(139, 0, 0, 0.1) 240deg, 
+                    transparent 300deg, 
+                    rgba(212, 175, 55, 0.05) 360deg);
+            animation: votingShimmer 25s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes votingShimmer {
+            0% { transform: rotate(0deg); opacity: 0.3; }
+            50% { opacity: 0.6; }
+            100% { transform: rotate(360deg); opacity: 0.3; }
+        }
+
+        .accusation-title {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            color: var(--crimson-red);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 
+                0 0 20px rgba(139, 0, 0, 0.5),
+                0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        .vote-description {
+            font-size: 1.2rem;
+            color: var(--marble-white);
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .vote-here-btn {
+            background: 
+                linear-gradient(145deg, 
+                    rgba(45, 90, 61, 0.9) 0%, 
+                    rgba(74, 44, 74, 0.8) 50%, 
+                    rgba(45, 90, 61, 0.9) 100%);
+            border: 3px solid var(--emerald-green);
+            padding: 2rem 4rem;
+            border-radius: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            margin: 2rem auto;
+            display: inline-block;
+            color: var(--marble-white);
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 
+                0 12px 40px rgba(0, 0, 0, 0.4),
+                inset 0 2px 8px rgba(255, 255, 255, 0.2);
+        }
+
+        .vote-here-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .vote-here-btn:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                inset 0 2px 12px rgba(255, 255, 255, 0.3),
+                0 0 30px rgba(45, 90, 61, 0.4);
+            border-color: var(--marble-white);
+        }
+
+        .vote-here-btn:hover::before {
+            left: 100%;
+        }
+
+        .vote-here-btn:active {
+            transform: translateY(-4px) scale(1.04);
+        }
+
+        .back-crystal {
+            background: transparent;
+            color: var(--venetian-gold);
+            border: 2px solid var(--venetian-gold);
+            padding: 0.8rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-crystal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .back-crystal:hover {
+            background: var(--venetian-gold);
+            color: var(--midnight-black);
+            transform: translateX(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .back-crystal:hover::before {
+            left: 100%;
+        }
+
+        .progress-ornament {
+            width: 100%;
+            height: 6px;
+            background: 
+                linear-gradient(90deg, 
+                    rgba(212, 175, 55, 0.3) 0%, 
+                    rgba(114, 47, 55, 0.2) 50%, 
+                    rgba(212, 175, 55, 0.3) 100%);
+            border-radius: 3px;
+            margin: 2rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-ornament::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: 
+                linear-gradient(90deg, 
+                    var(--venetian-gold) 0%, 
+                    var(--bronze-gold) 50%, 
+                    var(--venetian-gold) 100%);
+            border-radius: 3px;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .progress-fill-25::before { width: 25%; }
+        .progress-fill-50::before { width: 50%; }
+        .progress-fill-75::before { width: 75%; }
+        .progress-fill-100::before { width: 100%; }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .characters-ballroom {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .suspect-portrait {
+                padding: 2rem 1.5rem;
+            }
+            
+            .nav-gallery {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.5rem;
+            }
+            
+            .nav-crystal {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .suspects-gallery {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .venetian-header {
+                padding: 6rem 1.5rem 4rem 1.5rem;
+            }
+            
+            .interrogation-theater, 
+            .voting-chamber {
+                padding: 2rem 1.5rem;
+            }
+
+            .vote-here-btn {
+                padding: 1.5rem 3rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .character-medallion {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .venetian-header {
+                padding: 5rem 1rem 3rem 1rem;
+            }
+
+            .vote-here-btn {
+                padding: 1.2rem 2.5rem;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-texture" aria-hidden="true"></div>
+
+    <div class="institution-logo">
+        <img src="https://imgs.search.brave.com/HRK4arpUMYeAyrsT9fOntji5Lj_goPRLjVt3ODrEUi0/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9wcmF4/aXNiYXJyYW5jYWJl/cm1lamEuZWR1LmNv/L3dwLWNvbnRlbnQv/dXBsb2Fkcy8yMDI1/LzAyL0xvZ29zLVBy/YXhpcy5wbmc" alt="Institution Logo">
+    </div>
+
+    <!-- Control de audio mejorado -->
+    <div class="audio-control" id="audioControl" onclick="toggleAmbientAudio()">
+        <div class="audio-icon" id="audioIcon">🔇</div>
+    </div>
+
+    <div class="floating-particles" id="particles"></div>
+
+    <audio id="ambientAudio" loop>
+        <source src="https://github.com/basss22/sound/raw/main/Mussorgsky%20-%20Night%20on%20Bald%20Mountain%20(mp3cut.net).mp3" type="audio/mp3">
+    </audio>
+
+    <div id="mainPage">
+        <header class="venetian-header">
+            <h1 class="venetian-title">Death Behind The Mask</h1>
+            <div class="venetian-ornament">◆ ⚜ ◆</div>
+            <p class="venetian-subtitle">A Deadly Masquerade - Interactive Whodunit for A2 English Students</p>
+            <div class="venetian-ornament">⟡ ❖ ⟡</div>
+        </header>
+
+        <div class="navigation-palace">
+            <div class="nav-gallery">
+                <button class="nav-crystal" onclick="showCharactersGallery()">👥 Character Gallery</button>
+                <button class="nav-crystal" onclick="showInterrogationTheater()">🎭 Interrogation Theater</button>
+                <button class="nav-crystal" onclick="showVotingChamber()">🗳️ Voting Chamber</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="charactersPage" class="content-chamber hidden">
+        <button class="back-crystal" onclick="showMainPage()">← Return to Main Hall</button>
+        <div class="progress-ornament progress-fill-25"></div>
+        <div class="characters-ballroom" id="charactersGrid"></div>
+    </div>
+
+    <div id="interrogationPage" class="content-chamber hidden">
+        <button class="back-crystal" onclick="showMainPage()">← Return to Main Hall</button>
+        <div class="progress-ornament progress-fill-50"></div>
+        <div class="interrogation-theater">
+            <h2 class="theater-title">🎭 Interrogation Theater</h2>
+            <p class="theater-description">Question each suspect. Click on their portraits to reveal the interrogation panel and gather crucial testimony.</p>
+            
+            <div class="suspects-gallery" id="interrogationGrid"></div>
+        </div>
+    </div>
+
+    <div id="votingPage" class="content-chamber hidden">
+        <button class="back-crystal" onclick="showMainPage()">← Return to Main Hall</button>
+        <div class="progress-ornament progress-fill-100"></div>
+        <div class="voting-chamber">
+            <h2 class="accusation-title">🗳️ Cast Your Final Verdict</h2>
+            <p class="vote-description">After examining all evidence and questioning the suspects, cast your vote using the form below.</p>
+            
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScGzf4IsruXE-v4WH3XYwJ_R4I1A7t8aTOEu0h4rgBISixv-A/viewform?usp=dialog" target="_blank" rel="noopener noreferrer" class="vote-here-btn"> 🗳️ Vote Here </a>
+        </div>
+    </div>
+
+    <script>
+        const charactersData = {
+            "VICTIM": {
+                name: "Victoria Sterling",
+                role: "The Victim",
+                age: 45,
+                image: "https://i.imgur.com/ATtAC9f.jpeg",
+                occupation: "Wealthy socialite",
+                traits: "Assertive, controlling, wealthy, secretive",
+                publicInfo: "Hosted the annual masked ball. Tense and distracted during the evening.",
+                hiddenInfo: [
+                    "Discovered Ruby's embezzlement",
+                    "Refused to help Marcus with gambling debts", 
+                    "Blackmailed several guests",
+                    "Had stolen art and rare books",
+                    "Was planning to arrest Watson",
+                    "Suffered from a terminal illness (kept secret)"
+                ],
+                audioText: "Good evening, everyone. Welcome to my annual masquerade ball. I do hope you all enjoy the evening... though I suspect some of you may find it rather... revealing."
+            },
+            "JAMES": {
+                name: "James Hartwell",
+                role: "Business partner",
+                age: 50,
+                image: "https://i.imgur.com/UeOq1CO.jpeg",
+                motive: "Financial gain by stopping a merger he opposed",
+                location: "Drinks table (alone)",
+                alibi: "Claims Dr. Cross might've seen him",
+                hiddenInfo: [
+                    "Had the most to lose financially from the merger",
+                    "Also had much to gain if Victoria's deal was stopped",
+                    "Claimed Dr. Cross was nearby, but she said he was distracted"
+                ],
+                audioText: "This merger will ruin everything I've worked for. Victoria doesn't understand the consequences of her decisions.",
+                questions: [
+                    "Where were you when the lights went out?",
+                    "What was your relationship with Victoria?",
+                    "Do you have an alibi?",
+                    "What did you see or hear?"
+                ]
+            },
+            "DIANA": {
+                name: "Diana Blackwood",
+                role: "Younger sister",
+                age: 38,
+                image: "https://i.imgur.com/La9IniV.jpeg",
+                motive: "Inheritance",
+                location: "By stairs with Ruby",
+                alibi: "Ruby (but she briefly left)",
+                hiddenInfo: [
+                    "Stood to inherit everything",
+                    "Seems genuinely shocked by the murder",
+                    "Her alibi is partially contradicted"
+                ],
+                audioText: "Victoria has always been the successful one. Sometimes I wonder what my life would be like if things were different.",
+                questions: [
+                    "Where were you during the blackout?",
+                    "What was your relationship with Victoria?",
+                    "Any witnesses to your location?",
+                    "What did you hear or see?"
+                ]
+            },
+            "EDMUND": {
+                name: "Professor Edmund Grey",
+                role: "Former teacher",
+                age: 62,
+                image: "https://i.imgur.com/Gja6lrR.jpeg",
+                motive: "Blackmail over stolen manuscripts",
+                location: "Bookshelf",
+                alibi: "Possibly seen by Lord Percival",
+                hiddenInfo: [
+                    "Victoria stole rare documents",
+                    "He was blackmailing her to return them",
+                    "Alibi is weak and indirect"
+                ],
+                audioText: "Those manuscripts belong in a university, not in some private collector's vault. Victoria has no right to keep them.",
+                questions: [
+                    "Where were you when it happened?",
+                    "Your relationship with Victoria?",
+                    "Any alibi witnesses?",
+                    "What did you observe tonight?"
+                ]
+            },
+            "RUBY": {
+                name: "Ruby Martinez",
+                role: "Personal assistant",
+                age: 28,
+                image: "https://i.imgur.com/Ne4w6Mq.jpeg",
+                motive: "Victoria discovered her embezzlement",
+                location: "Claimed to be with Diana",
+                alibi: "Diana, but confessed to lying",
+                hiddenInfo: [
+                    "Embezzled money",
+                    "Was going to be exposed publicly that night",
+                    "Used blackout to strike Victoria"
+                ],
+                audioText: "I've worked so hard for Victoria. I deserve more than what she pays me. Sometimes you have to take what you're owed.",
+                questions: [
+                    "Where were you during the blackout?",
+                    "Your relationship with the victim?",
+                    "Can Diana confirm your alibi?",
+                    "What did you see or hear?"
+                ]
+            },
+            "PERCIVAL": {
+                name: "Lord Percival Ashworth",
+                role: "Ex-fiancé",
+                age: 47,
+                image: "https://i.imgur.com/4hnhXil.jpeg",
+                motive: "Blackmail over financial ruin",
+                location: "Fireplace (alone)",
+                alibi: "Claims Professor Grey might've seen him",
+                hiddenInfo: [
+                    "Was secretly bankrupt",
+                    "Victoria blackmailed him about it",
+                    "Paranoid and possibly vengeful"
+                ],
+                audioText: "Victoria thinks she can control everyone with her secrets. But everyone has their breaking point.",
+                questions: [
+                    "Your location during the incident?",
+                    "Your relationship with Victoria?",
+                    "Any witnesses to your whereabouts?",
+                    "What did you observe tonight?"
+                ]
+            },
+            "JASON": {
+                name: "Dr. Jason Cross",
+                role: "Family doctor",
+                age: 54,
+                image: "https://i.imgur.com/TSrlemV.jpeg",
+                motive: "Falsified medical records",
+                location: "Near drinks table",
+                alibi: "James nearby (no mutual confirmation)",
+                hiddenInfo: [
+                    "Covered up Victoria's terminal illness",
+                    "Risked exposure of professional misconduct",
+                    "His and James's stories don't line up"
+                ],
+                audioText: "As a doctor, I must keep my patients' secrets. But sometimes those secrets can destroy lives.",
+                questions: [
+                    "Where were you when the lights failed?",
+                    "Your relationship with the deceased?",
+                    "Any alibi witnesses?",
+                    "What did you notice tonight?"
+                ]
+            },
+            "MARCUS": {
+                name: "Marcus Wilde",
+                role: "Nephew",
+                age: 32,
+                image: "https://i.imgur.com/RScrcw2.jpeg",
+                motive: "Denied help with gambling debts",
+                location: "Near window with Isabella",
+                alibi: "Confirmed by Isabella",
+                hiddenInfo: [
+                    "Owed dangerous people large sums",
+                    "Victoria had just refused to help him",
+                    "Showed signs of stress and paranoia"
+                ],
+                audioText: "Aunt Victoria doesn't understand. These aren't just debts - these are threats. I need that money or I'm a dead man.",
+                questions: [
+                    "Where were you during the blackout?",
+                    "Your relationship with Victoria?",
+                    "Can Isabella confirm your alibi?",
+                    "What did you see or hear tonight?"
+                ]
+            },
+            "ISABELLA": {
+                name: "Isabella Fontaine",
+                role: "Business rival",
+                age: 41,
+                image: "https://i.imgur.com/voH4oaQ.jpeg",
+                motive: "Legal and financial losses",
+                location: "With Marcus",
+                alibi: "Confirmed by Marcus",
+                hiddenInfo: [
+                    "Recently lost a major lawsuit to Victoria",
+                    "Was facing bankruptcy",
+                    "Had access to sensitive info about Victoria's calls"
+                ],
+                audioText: "Victoria Sterling has ruined my business with her lawsuits. She takes pleasure in destroying people.",
+                questions: [
+                    "Your location when the murder occurred?",
+                    "Your relationship with Victoria?",
+                    "Any alibi witnesses?",
+                    "What did you observe?"
+                ]
+            },
+            "WATSON": {
+                name: "Detective Watson",
+                role: "Family friend, off-duty police",
+                age: 45,
+                image: "https://i.imgur.com/T5Ivzlt.jpeg",
+                motive: "Victoria's criminal activities",
+                location: "Circulating",
+                alibi: "None — no witnesses",
+                hiddenInfo: [
+                    "Investigating money laundering",
+                    "Was planning to arrest Victoria",
+                    "Unclear whereabouts during blackout"
+                ],
+                audioText: "Justice must be served, even when it involves friends. The law applies to everyone, regardless of wealth or status.",
+                questions: [
+                    "Where were you during the incident?",
+                    "Your relationship with Victoria?",
+                    "Any witnesses to your location?",
+                    "What did you notice tonight?"
+                ]
+            },
+            "SOPHIA": {
+                name: "Sophia Chen",
+                role: "Art dealer",
+                age: 36,
+                image: "https://i.imgur.com/o62LWAZ.jpeg",
+                motive: "Coerced participation in stolen art sales",
+                location: "Alone with artwork",
+                alibi: "None",
+                hiddenInfo: [
+                    "Helped Victoria sell stolen art",
+                    "Was being blackmailed to continue",
+                    "Victoria wanted \"quick sales\" and \"untraceable transactions\""
+                ],
+                audioText: "I never wanted to be involved in this. Victoria forced me to help her sell those stolen pieces. I'm trapped.",
+                questions: [
+                    "Where were you when it happened?",
+                    "Your relationship with the victim?",
+                    "Any alibi witnesses?",
+                    "What did you observe tonight?"
+                ]
+            }
+        };
+
+        const vocabWords = {
+            'masquerade': 'A formal dance party where people wear masks',
+            'whodunit': 'A mystery story where readers try to solve a crime',
+            'evidence': 'Proof or signs that help solve a crime',
+            'detective': 'A person who investigates crimes',
+            'alibi': 'Proof that someone was elsewhere when a crime was committed',
+            'motive': 'A reason for committing a crime',
+            'suspect': 'A person believed to have committed a crime',
+            'embezzlement': 'Stealing money that was entrusted to you',
+            'blackmail': 'Threatening to reveal secrets unless demands are met',
+            'accusation': 'A formal charge that someone committed a crime',
+            'interrogation': 'Formal questioning of a suspect or witness',
+            'testimony': 'Evidence given by a witness under oath',
+            'verdict': 'A decision on a disputed issue in a legal case'
+        };
+
+        let ambientAudio = null;
+        let currentInterrogationCard = null;
+
+        function addVocabularyHelpers(text, skipVocab = false) {
+            if (skipVocab || !text) return text;
+            
+            let enhancedText = text;
+            Object.entries(vocabWords).forEach(([word, definition]) => {
+                const regex = new RegExp(`\\b${word}\\b`, 'gi');
+                enhancedText = enhancedText.replace(regex, `<span class="vocab-word" title="${definition}" style="border-bottom: 1px dotted var(--venetian-gold); cursor: help;">${word}</span>`);
+            });
+            return enhancedText;
+        }
+
+        function addVocabularyToContent(element) {
+            const targetSelectors = [
+                '.character-story',
+                '.motive-content', 
+                '.secret-whisper',
+                '.theater-description',
+                '.vote-description'
+            ];
+            
+            targetSelectors.forEach(selector => {
+                const elements = element.querySelectorAll ? element.querySelectorAll(selector) : document.querySelectorAll(selector);
+                elements.forEach(el => {
+                    if (el.dataset.vocabProcessed) return;
+                    el.innerHTML = addVocabularyHelpers(el.innerHTML);
+                    el.dataset.vocabProcessed = 'true';
+                });
+            });
+        }
+
+        function createFloatingParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 80;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                const types = ['gold', 'purple', 'emerald'];
+                const randomType = types[Math.floor(Math.random() * types.length)];
+                
+                particle.className = `particle ${randomType}`;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (12 + Math.random() * 6) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Sistema de audio mejorado con mute/unmute correcto
+        function toggleAmbientAudio() {
+            const audioControl = document.getElementById('audioControl');
+            const audioIcon = document.getElementById('audioIcon');
+            
+            if (!ambientAudio) {
+                ambientAudio = document.getElementById('ambientAudio');
+            }
+
+            // Alternar entre mute y unmute
+            ambientAudio.muted = !ambientAudio.muted;
+
+            // Si está en pausa, reproducir
+            if (ambientAudio.paused) {
+                ambientAudio.play().catch(e => console.log('Audio autoplay blocked'));
+            }
+
+            // Actualizar icono y clase según el estado de mute
+            if (ambientAudio.muted) {
+                audioIcon.textContent = '🔇';
+                audioControl.classList.remove('playing');
+            } else {
+                audioIcon.textContent = '🎵';
+                audioControl.classList.add('playing');
+            }
+        }
+
+        function playCharacterAudio(text, characterName) {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 0.8;
+
+                const voices = speechSynthesis.getVoices();
+                if (voices.length > 0) {
+                    if (characterName.includes('Victoria')) {
+                        utterance.pitch = 1.2;
+                    } else if (characterName.includes('Professor') || characterName.includes('Edmund')) {
+                        utterance.rate = 0.8;
+                    } else if (characterName.includes('Ruby')) {
+                        utterance.pitch = 1.1;
+                    }
+                }
+
+                speechSynthesis.speak(utterance);
+            } else {
+                alert('Sorry, your browser doesn\'t support text-to-speech functionality.');
+            }
+        }
+
+        function showCharactersGallery() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('charactersPage').classList.remove('hidden');
+            
+            const grid = document.getElementById('charactersGrid');
+            grid.innerHTML = '';
+
+            Object.entries(charactersData).forEach(([key, character]) => {
+                const card = document.createElement('div');
+                card.className = character.name === 'Victoria Sterling' ? 'suspect-portrait victim-memorial' : 'suspect-portrait';
+                
+                let cardContent = `
+                    <div class="character-medallion">
+                        <img src="${character.image}" alt="${character.name}" onerror="this.style.display='none'">
+                    </div>
+                    <div class="character-nameplate">${character.name}</div>
+                    <div class="character-position">${character.role}</div>
+                    <div class="character-age">Age: ${character.age}</div>
+                `;
+
+                if (key === "VICTIM") {
+                    cardContent += `
+                        <div class="character-story">
+                            <strong>Occupation:</strong> ${character.occupation}<br>
+                            <strong>Known Traits:</strong> ${character.traits}<br>
+                            <strong>Public Info:</strong> ${character.publicInfo}
+                        </div>
+                        <div class="motive-scroll">
+                            <div class="motive-header">Final Status</div>
+                            <div class="motive-content">Found dead during the masquerade ball blackout, victim of foul play</div>
+                        </div>
+                        <div class="secrets-chamber">
+                            <div class="secrets-trigger" onclick="toggleSecrets(this)">🔍 Reveal Hidden Secrets</div>
+                            <div class="secrets-content">
+                                ${character.hiddenInfo.map(info => `<div class="secret-whisper">${info}</div>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    cardContent += `
+                        <div class="motive-scroll">
+                            <div class="motive-header">Suspected Motive</div>
+                            <div class="motive-content">${character.motive}</div>
+                        </div>
+                        <div class="character-story">
+                            <strong>Location During Blackout:</strong> ${character.location}<br>
+                            <strong>Alibi:</strong> ${character.alibi}
+                        </div>
+                        <div class="secrets-chamber">
+                            <div class="secrets-trigger" onclick="toggleSecrets(this)">🔍 Reveal Hidden Secrets</div>
+                            <div class="secrets-content">
+                                ${character.hiddenInfo.map(info => `<div class="secret-whisper">${info}</div>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                card.innerHTML = cardContent;
+                grid.appendChild(card);
+                
+                addVocabularyToContent(card);
+            });
+        }
+
+        function showInterrogationTheater() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('interrogationPage').classList.remove('hidden');
+            
+            const grid = document.getElementById('interrogationGrid');
+            grid.innerHTML = '';
+
+            Object.entries(charactersData).forEach(([key, character]) => {
+                if (key !== 'VICTIM') {
+                    const card = document.createElement('div');
+                    card.className = 'interrogation-card';
+                    card.onclick = () => toggleInterrogation(card, character);
+                    
+                    card.innerHTML = `
+                        <div class="interrogation-avatar">
+                            <img src="${character.image}" alt="${character.name}" onerror="this.style.display='none'">
+                        </div>
+                        <div class="interrogation-name">${character.name}</div>
+                        <div class="questions-panel">
+                            ${character.questions.map((question, index) => `
+                                <div class="question-item">
+                                    <div class="question-text">${question}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    
+                    grid.appendChild(card);
+                }
+            });
+        }
+
+        function showVotingChamber() {
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('votingPage').classList.remove('hidden');
+        }
+
+        function toggleInterrogation(card, character) {
+            const questionsPanel = card.querySelector('.questions-panel');
+            const wasActive = questionsPanel.classList.contains('active');
+            
+            document.querySelectorAll('.questions-panel').forEach(panel => {
+                panel.classList.remove('active');
+            });
+            
+            if (!wasActive) {
+                questionsPanel.classList.add('active');
+                currentInterrogationCard = card;
+            } else {
+                currentInterrogationCard = null;
+            }
+        }
+
+        function showMainPage() {
+            document.querySelectorAll('[id$="Page"]').forEach(page => 
+                page.classList.add('hidden'));
+            document.getElementById('mainPage').classList.remove('hidden');
+        }
+
+        function toggleSecrets(element) {
+            const content = element.nextElementSibling;
+            content.classList.toggle('revealed');
+            element.textContent = content.classList.contains('revealed') ? 
+                '🔍 Hide Hidden Secrets' : '🔍 Reveal Hidden Secrets';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingParticles();
+            
+            if ('speechSynthesis' in window) {
+                speechSynthesis.getVoices();
+                speechSynthesis.addEventListener('voiceschanged', function() {
+                    speechSynthesis.getVoices();
+                });
+            }
+                        
+            setTimeout(() => {
+                const subtitle = document.querySelector('.venetian-subtitle');
+                if (subtitle && !subtitle.dataset.vocabProcessed) {
+                    subtitle.innerHTML = addVocabularyHelpers(subtitle.innerHTML);
+                    subtitle.dataset.vocabProcessed = 'true';
+                }
+            }, 3000);
+        });
+
+        // Auto-iniciar audio al primer clic (para navegadores que bloquean autoplay)
+        document.addEventListener("click", function initAudio() {
+            const audio = document.getElementById("ambientAudio");
+            if (audio.paused) {
+                audio.play().catch(e => console.log('Audio blocked'));
+            }
+            document.removeEventListener("click", initAudio);
+        }, { once: true });
+    </script>
+</body>
+</html>
